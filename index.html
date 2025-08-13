@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 7 Quiz – SI Units & Solutions</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+    }
+    .container {
+        max-width: 650px;
+        background: white;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        animation: fadeIn 0.5s ease-in;
+    }
+    h1 {
+        text-align: center;
+        color: #4b4b4b;
+    }
+    .question {
+        margin-bottom: 20px;
+    }
+    .options label {
+        display: block;
+        background: #fafafa;
+        border: 2px solid #e0e0e0;
+        border-radius: 25px;
+        padding: 10px;
+        margin: 5px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .options input {
+        margin-right: 10px;
+    }
+    .options label:hover {
+        background: #e8f0fe;
+        border-color: #4285f4;
+    }
+    #timer {
+        font-weight: bold;
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    #scoreboard {
+        text-align: center;
+        font-size: 18px;
+        margin-top: 15px;
+    }
+    button {
+        background: #4285f4;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #3367d6;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Grade 7 Quiz – SI Units & Solutions</h1>
+    <div id="timer">Time: 0</div>
+    <div id="quiz"></div>
+    <button id="nextBtn">Next</button>
+    <div id="scoreboard"></div>
+</div>
+
+<script>
+const questions = [
+    // Easy (1 pt each, 30s)
+    { q: "What is the SI unit of mass?", options: ["Kilogram", "Gram", "Newton", "Meter"], answer: 0, difficulty: "easy" },
+    { q: "SI unit of length?", options: ["Meter", "Centimeter", "Millimeter", "Inch"], answer: 0, difficulty: "easy" },
+    { q: "Solute in sugar water?", options: ["Water", "Sugar", "Salt", "Oil"], answer: 1, difficulty: "easy" },
+    { q: "Solvent in sugar water?", options: ["Water", "Sugar", "Salt", "Vinegar"], answer: 0, difficulty: "easy" },
+    { q: "SI unit of time?", options: ["Second", "Minute", "Hour", "Day"], answer: 0, difficulty: "easy" },
+    { q: "SI unit of temperature?", options: ["Kelvin", "Celsius", "Fahrenheit", "Rankine"], answer: 0, difficulty: "easy" },
+    { q: "What is the solute in saltwater?", options: ["Salt", "Water", "Sugar", "Alcohol"], answer: 0, difficulty: "easy" },
+    { q: "What is the solvent in saltwater?", options: ["Salt", "Water", "Sugar", "Alcohol"], answer: 1, difficulty: "easy" },
+
+    // Normal (3 pts each, 25s)
+    { q: "SI unit of electric current?", options: ["Volt", "Ampere", "Watt", "Ohm"], answer: 1, difficulty: "normal" },
+    { q: "SI unit of luminous intensity?", options: ["Candela", "Lux", "Lumen", "Watt"], answer: 0, difficulty: "normal" },
+    { q: "In a lemonade, the sugar is the...?", options: ["Solute", "Solvent", "Solution", "Mixture"], answer: 0, difficulty: "normal" },
+    { q: "In a lemonade, the water is the...?", options: ["Solute", "Solvent", "Solution", "Mixture"], answer: 1, difficulty: "normal" },
+    { q: "SI unit of amount of substance?", options: ["Mol", "Mole", "Mol.", "Mols"], answer: 1, difficulty: "normal" },
+    { q: "Mixture where solute is evenly distributed?", options: ["Solution", "Suspension", "Colloid", "Compound"], answer: 0, difficulty: "normal" },
+    { q: "If 10 g of salt is dissolved in 90 g of water, the solvent is...?", options: ["Water", "Salt", "Both", "Neither"], answer: 0, difficulty: "normal" },
+    { q: "SI unit for force?", options: ["Newton", "Joule", "Watt", "Pascal"], answer: 0, difficulty: "normal" },
+
+    // Hard (7 pts each, 15s)
+    { q: "SI unit of pressure?", options: ["Pascal", "Bar", "Torr", "Atmosphere"], answer: 0, difficulty: "hard" },
+    { q: "Which affects solubility most?", options: ["Temperature", "Color", "Taste", "Shape"], answer: 0, difficulty: "hard" },
+    { q: "What is the SI unit of energy?", options: ["Joule", "Newton", "Watt", "Volt"], answer: 0, difficulty: "hard" },
+    { q: "The solvent in air?", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"], answer: 1, difficulty: "hard" },
+    { q: "SI unit of frequency?", options: ["Hertz", "Newton", "Pascal", "Decibel"], answer: 0, difficulty: "hard" },
+    { q: "A colloid with gas dispersed in liquid?", options: ["Foam", "Emulsion", "Gel", "Sol"], answer: 0, difficulty: "hard" },
+
+    // Expert (10 pts each, 10s)
+    { q: "SI base unit for thermodynamic temperature?", options: ["Kelvin", "Celsius", "Fahrenheit", "Rankine"], answer: 0, difficulty: "expert" },
+    { q: "SI unit of electric charge?", options: ["Coulomb", "Ampere", "Volt", "Joule"], answer: 0, difficulty: "expert" },
+    { q: "Gasoline in air forms what type of mixture?", options: ["Solution", "Colloid", "Suspension", "Compound"], answer: 0, difficulty: "expert" },
+    { q: "The solute in brass?", options: ["Zinc", "Copper", "Tin", "Iron"], answer: 0, difficulty: "expert" },
+    { q: "What is the SI unit of power?", options: ["Watt", "Joule", "Volt", "Newton"], answer: 0, difficulty: "expert" },
+    { q: "Solubility is expressed as...?", options: ["Mass of solute per mass of solvent", "Mass of solvent per mass of solute", "Volume of solvent per mass of solute", "Mass of solute per volume of solution"], answer: 3, difficulty: "expert" }
+];
+
+const difficultySettings = {
+    easy: { time: 30, points: 1 },
+    normal: { time: 25, points: 3 },
+    hard: { time: 15, points: 7 },
+    expert: { time: 10, points: 10 }
+};
+
+let currentQ = 0;
+let score = 0;
+let timer;
+let timeLeft;
+
+function loadQuestion() {
+    if (currentQ >= questions.length) {
+        endQuiz();
+        return;
+    }
+
+    const q = questions[currentQ];
+    document.getElementById("quiz").innerHTML = `
+        <div class="question">
+            <h3>${currentQ + 1}. ${q.q}</h3>
+            <div class="options">
+                ${q.options.map((opt, i) => 
+                    `<label><input type="radio" name="answer" value="${i}"> ${opt}</label>`
+                ).join("")}
+            </div>
+        </div>
+    `;
+
+    timeLeft = difficultySettings[q.difficulty].time;
+    updateTimer();
+}
+
+function updateTimer() {
+    document.getElementById("timer").innerText = `Time: ${timeLeft}s`;
+    clearInterval(timer);
+    timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").innerText = `Time: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            nextQuestion();
+        }
+    }, 1000);
+}
+
+function nextQuestion() {
+    clearInterval(timer);
+    const q = questions[currentQ];
+    const selected = document.querySelector('input[name="answer"]:checked');
+    if (selected && parseInt(selected.value) === q.answer) {
+        score += difficultySettings[q.difficulty].points;
+    }
+    currentQ++;
+    loadQuestion();
+}
+
+function endQuiz() {
+    let rank = "";
+    if (score >= 300) rank = "Grandmaster";
+    else if (score >= 240) rank = "Master";
+    else if (score >= 150) rank = "Professional";
+    else if (score >= 70) rank = "Intermediate";
+    else if (score >= 30) rank = "Amateur";
+    else rank = "Beginner";
+
+    document.getElementById("quiz").innerHTML = `
+        <h2>Quiz Finished!</h2>
+        <p>Your score: ${score}</p>
+        <p>Rank: ${rank}</p>
+    `;
+    document.getElementById("timer").innerHTML = "";
+    document.getElementById("nextBtn").style.display = "none";
+}
+
+document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+
+loadQuestion();
+</script>
+
+</body>
+</html>
